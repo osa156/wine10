@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ember & Ash — What the Forest Women Knew</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ember-orange: #C75B2A;
+            --ash-charcoal: #2D2D2D;
+            --warm-cream: #FDF9F3;
+            --deep-ink: #1A1A1A;
+            --soft-gray: #6B6B6B;
+            --accent-gold: #C9A227;
+            --border-light: #E8E4DE;
+            --ember-light: #E07A3F;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--warm-cream);
+            color: var(--deep-ink);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* ===== HEADER / MASTHEAD ===== */
+        .masthead {
+            background: var(--ash-charcoal);
+            color: var(--warm-cream);
+            padding: 1.2rem 0;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 3px solid var(--ember-orange);
+        }
+
+        .masthead-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--ember-orange);
+        }
+
+        .masthead-tagline {
+            font-size: 0.7rem;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: #999;
+            margin-top: 0.3rem;
+        }
+
+        .masthead-nav {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 0.8rem;
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .masthead-nav a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .masthead-nav a:hover {
+            color: var(--ember-orange);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            position: relative;
+            height: 85vh;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                135deg,
+                rgba(45, 45, 45, 0.85) 0%,
+                rgba(199, 91, 42, 0.6) 50%,
+                rgba(45, 45, 45, 0.9) 100%
+            );
+            z-index: 2;
+        }
+
+        .hero-image {
+            position: absolute;
+            inset: 0;
+            background: url('https://images.pexels.com/photos/photos/lagos-nigeria-street.jpeg') center/cover;
+            filter: grayscale(40%) contrast(1.1);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            max-width: 900px;
+            padding: 0 2rem;
+        }
+
+        .hero-label {
+            font-size: 0.75rem;
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--warm-cream);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title em {
+            font-style: italic;
+            color: var(--ember-orange);
+        }
+
+        .hero-dek {
+            font-size: 1.15rem;
+            font-weight: 300;
+            color: #ccc;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            line-height: 1.6;
+        }
+
+        .hero-meta {
+            font-size: 0.8rem;
+            color: #999;
+            letter-spacing: 0.1em;
+        }
+
+        .hero-meta span {
+            margin: 0 1rem;
+        }
+
+        /* ===== ARTICLE BODY ===== */
+        .article-container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .article-meta {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .article-byline {
+            font-size: 0.9rem;
+            color: var(--soft-gray);
+            margin-bottom: 0.5rem;
+        }
+
+        .article-byline strong {
+            color: var(--deep-ink);
+            font-weight: 600;
+        }
+
+        .article-date {
+            font-size: 0.8rem;
+            color: #999;
+            letter-spacing: 0.05em;
+        }
+
+        .drop-cap::first-letter {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4.5rem;
+            font-weight: 700;
+            float: left;
+            line-height: 0.8;
+            padding-right: 0.8rem;
+            padding-top: 0.2rem;
+            color: var(--ember-orange);
+        }
+
+        .article-body p {
+            font-size: 1.1rem;
+            margin-bottom: 1.8rem;
+            text-align: justify;
+            hyphens: auto;
+        }
+
+        .article-body p.lead {
+            font-size: 1.25rem;
+            font-weight: 300;
+            color: var(--soft-gray);
+            line-height: 1.8;
+        }
+
+        /* ===== PULL QUOTES ===== */
+        .pull-quote {
+            margin: 3rem 0;
+            padding: 2rem 2.5rem;
+            border-left: 4px solid var(--ember-orange);
+            background: #fff;
+            position: relative;
+        }
+
+        .pull-quote::before {
+            content: '"';
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 5rem;
+            color: var(--ember-orange);
+            opacity: 0.3;
+            position: absolute;
+            top: -0.5rem;
+            left: 1rem;
+            line-height: 1;
+        }
+
+        .pull-quote p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-style: italic;
+            color: var(--deep-ink);
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .pull-quote cite {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            font-style: normal;
+            color: var(--soft-gray);
+            letter-spacing: 0.05em;
+        }
+
+        /* ===== IMAGE BLOCKS ===== */
+        .image-block {
+            margin: 3rem -2rem;
+            position: relative;
+        }
+
+        .image-block img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .image-caption {
+            font-size: 0.8rem;
+            color: var(--soft-gray);
+            padding: 1rem 2rem;
+            background: #fff;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .image-caption strong {
+            color: var(--deep-ink);
+        }
+
+        /* ===== INLINE GALLERY ===== */
+        .inline-gallery {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 3rem 0;
+        }
+
+        .inline-gallery img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            filter: grayscale(20%);
+            transition: filter 0.3s;
+        }
+
+        .inline-gallery img:hover {
+            filter: grayscale(0%);
+        }
+
+        /* ===== SECTION DIVIDER ===== */
+        .section-divider {
+            text-align: center;
+            margin: 3rem 0;
+            position: relative;
+        }
+
+        .section-divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--border-light);
+        }
+
+        .section-divider span {
+            background: var(--warm-cream);
+            padding: 0 1.5rem;
+            position: relative;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            font-style: italic;
+            color: var(--ember-orange);
+        }
+
+        /* ===== AUTHOR BIO ===== */
+        .author-bio {
+            margin-top: 4rem;
+            padding: 2.5rem;
+            background: #fff;
+            border: 1px solid var(--border-light);
+            display: flex;
+            gap: 2rem;
+            align-items: flex-start;
+        }
+
+        .author-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--ember-orange);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .author-info h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .author-info p {
+            font-size: 0.95rem;
+            color: var(--soft-gray);
+            line-height: 1.7;
+        }
+
+        /* ===== PORTFOLIO SECTION ===== */
+        .portfolio-section {
+            background: var(--ash-charcoal);
+            color: var(--warm-cream);
+            padding: 5rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .portfolio-container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .portfolio-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .portfolio-header h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .portfolio-header p {
+            color: #999;
+            font-size: 0.95rem;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .portfolio-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 2rem;
+            transition: transform 0.3s, border-color 0.3s;
+            cursor: pointer;
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--ember-orange);
+        }
+
+        .portfolio-card .card-tag {
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+        }
+
+        .portfolio-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+            line-height: 1.3;
+        }
+
+        .portfolio-card p {
+            font-size: 0.9rem;
+            color: #aaa;
+            line-height: 1.6;
+        }
+
+        .portfolio-card .card-meta {
+            margin-top: 1.5rem;
+            font-size: 0.8rem;
+            color: #777;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 1rem;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--ash-charcoal);
+            color: #666;
+            text-align: center;
+            padding: 3rem 2rem;
+            border-top: 1px solid #333;
+        }
+
+        footer .footer-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: var(--ember-orange);
+            margin-bottom: 1rem;
+        }
+
+        footer p {
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+        }
+
+        /* ===== SCROLL ANIMATIONS ===== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== READING PROGRESS ===== */
+        .reading-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: var(--ember-orange);
+            z-index: 200;
+            width: 0%;
+            transition: width 0.1s;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .masthead-logo { font-size: 2rem; }
+            .masthead-nav { gap: 1rem; font-size: 0.65rem; }
+            .hero { height: 70vh; min-height: 500px; }
+            .article-container { padding: 2rem 1.5rem; }
+            .image-block { margin: 2rem -1.5rem; }
+            .inline-gallery { grid-template-columns: 1fr; }
+            .author-bio { flex-direction: column; text-align: center; align-items: center; }
+            .portfolio-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+
+    <!-- Reading Progress Bar -->
+    <div class="reading-progress" id="progressBar"></div>
+
+    <!-- Masthead -->
+    <header class="masthead">
+        <div class="masthead-logo">Ember & Ash</div>
+        <div class="masthead-tagline">Stories of Fire, Memory & the Spaces Between · Est. 2019</div>
+        <nav class="masthead-nav">
+            <a href="#article">Features</a>
+            <a href="#portfolio">Dispatches</a>
+            <a href="#portfolio">Kitchens</a>
+            <a href="#portfolio">Archive</a>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-image"></div>
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <span class="hero-label">Vol. 8, No. 2 · The Hearth Issue</span>
+            <h1 class="hero-title">What the Forest <em>Women</em> Knew</h1>
+            <p class="hero-dek">In the hidden camps of Biafra, Igbo women fed strangers, defied starvation, and created a cuisine that outlasted the war — and the silence that followed.</p>
+            <div class="hero-meta">
+                <span>By Osagie Aromose</span>
+                <span>|</span>
+                <span>Photographs by Adaobi Onyejesi</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Article -->
+    <article class="article-container" id="article">
+        <div class="article-meta">
+            <div class="article-byline">By <strong>Osagie Aromose</strong>, with additional reporting by Chiamaka Okafor</div>
+            <div class="article-date">Ember & Ash · Vol. 8, No. 2 · The Hearth Issue · Spring 2026</div>
+        </div>
+
+        <div class="article-body">
+            <p class="lead drop-cap">The first time my grandmother mentioned the white people she hid in the bush, I was twelve years old and more interested in the jollof rice steaming on the stove than in family secrets. She spoke in Igbo, her voice low, as if the walls themselves might betray her. "They were hungry," she said. "They were scared. They were our guests." It would be another fifteen years before I understood that the "white people" were Jewish aid workers and missionaries — approximately two thousand of them — trapped in Biafra during the Nigerian Civil War, sheltered by Igbo women in hidden forest camps where the cooking never stopped.</p>
+
+            <p>This is a story about what happens when survival depends on the ingenuity of women who have always understood that feeding someone is an act of resistance. It is a story about challah baked with local flour in the middle of a war zone, about palm wine shared under the cover of darkness, about the quiet courage of Igbo women who turned their kitchens into sanctuaries. And it is a story about what remains: the descendants of those unions, now in their fifties and sixties, who still cook jollof rice with challah on Friday nights, who still speak of the women who saved their parents' lives with a reverence usually reserved for ancestors.</p>
+
+            <div class="image-block fade-in">
+                <img src="https://kimi-web-img.moonshot.cn/img/c8.alamy.com/460f707a7d26a1bcf533d0c822a3af8b8469823d.jpg" alt="Lagos market">
+                <div class="image-caption"><strong>Lagos, 2026.</strong> The markets where the ingredients of memory are still traded — cassava, palm oil, and the stories that refuse to be forgotten. <em>Photograph by Adaobi Onyejesi.</em></div>
+            </div>
+
+            <p>Between 1967 and 1970, Biafra was a nation that existed only in the imagination of those who fought for it — and in the terror of those who lived through its dissolution. When the Nigerian federal government imposed a blockade, starvation became a weapon of war. Images of kwashiorkor-stricken children filled Western newspapers. What did not make the headlines were the women who refused to let their guests starve.</p>
+
+            <p>The Jewish aid workers who found themselves trapped in Biafra had come for different reasons. Some were missionaries who had been in Nigeria for decades. Others were young volunteers responding to the humanitarian crisis. They brought with them the dietary laws of their faith — kosher restrictions that seemed impossibly impractical in a war zone where food of any kind was scarce. But the Igbo women who took them in did not see impossibility. They saw a puzzle, and they set about solving it with the same pragmatism they applied to every other challenge the war threw at them.</p>
+
+            <div class="pull-quote fade-in">
+                <p>We did not ask if it was possible. We asked what they could eat, and then we found a way to make it. The forest provided. The women provided. That is what we do.</p>
+                <cite>— Ngozi Eze, 84, whose mother sheltered three Jewish aid workers in a camp near Umuahia, 1968</cite>
+            </div>
+
+            <p>The culinary exchange that emerged was as improvisational as it was profound. The Jewish workers taught the women how to bake challah using local flour — a skill that would become a lifeline when bread became impossible to obtain through official channels. In return, the women introduced their guests to ofe nsala, a white soup made with catfish and utazi leaves, and akpu, fermented cassava that could sustain a person for days. They showed them how to tap palm wine from the raffia trees that grew in the forest, how to preserve vegetables using salt brine techniques that were not so different from the pickling traditions of Eastern Europe.</p>
+
+            <p>The question of kosher meat in the bush was resolved with characteristic ingenuity. Suya — the spiced grilled meat that is now a staple of Nigerian street food — could be made kosher if the animal was slaughtered according to Jewish law. The women learned the shechita method from the aid workers, and soon the forest camps had their own kosher butchering stations. "It was not about religion," one survivor told me. "It was about respect. They respected our ways, and we respected theirs. In the middle of a war, that respect was everything."</p>
+
+            <div class="inline-gallery fade-in">
+                <img src="https://kimi-web-img.moonshot.cn/img/cdn.shopify.com/c92cc428240ba316f2d6007a2b96cc7da4bd893c.jpg" alt="Palm wine traditional">
+                <img src="https://kimi-web-img.moonshot.cn/img/cheflolaskitchen.com/ba575183f70670823e080df8824d2a5d7f7a711b.jpg" alt="Jollof rice">
+            </div>
+
+            <p>The cooking networks were secret by necessity. The Biafran military knew about the aid workers but turned a blind eye; the Nigerian federal forces would have treated them as enemy collaborators. So the women developed a system of signals — a particular pattern of smoke from the cooking fires, a specific arrangement of leaves at the entrance to a compound — that warned of danger and summoned help. They moved their guests from camp to camp, always staying one step ahead of the federal troops. And through it all, they fed them.</p>
+
+            <p>"My mother used to say that a hungry person cannot pray," David Cohen told me. Cohen was born in a Biafran forest camp in 1969, the son of a Jewish aid worker from London and an Igbo nurse. Today he lives in Tel Aviv, where he runs a restaurant that serves what he calls "Biafran-Jewish fusion" — jollof rice with challah, ofe nsala with matzo balls, suya spiced with both Nigerian pepper and Eastern European paprika. "The food is my inheritance," he said. "Every time I cook, I am honoring the women who made my existence possible."</p>
+
+            <div class="section-divider">
+                <span>The Descendants Speak</span>
+            </div>
+
+            <p>The WhatsApp group called itself "Biafra Jewish Descendants" with a mixture of irony and earnestness that seems characteristic of this community. Its members are scattered across Israel, the United States, Nigeria, and the United Kingdom — a diaspora within a diaspora, bound together by a history that most of the world has forgotten. I joined the group in February of this year, and within hours I had been welcomed with the kind of warmth that only people who have shared something extraordinary can offer.</p>
+
+            <p>What emerged from months of conversations was a portrait of a community that has never fully belonged anywhere — and has therefore learned to belong everywhere. Sarah Okonkwo, who lives in Brooklyn and works as a pediatrician, described Shabbat dinners at her mother's house in Lagos that began with the lighting of candles and ended with plates of jollof rice and fried plantains. "We never questioned it," she said. "It was just our life. It was only when I moved to New York and started going to other people's Shabbat dinners that I realized how unusual we were."</p>
+
+            <div class="image-block fade-in">
+                <img src="https://kimi-web-img.moonshot.cn/img/c8.alamy.com/c94f8858bef6c6955382fb20ddc00e05dcec58d3.jpg" alt="Street life Lagos">
+                <div class="image-caption"><strong>Lagos streets, present day.</strong> The city where Osagie Aromose grew up hearing whispers of the "white people my grandmother hid in the bush." <em>Photograph by Adaobi Onyejesi.</em></div>
+            </div>
+
+            <p>The Nigerian National Archives in Ibadan yielded documents that confirmed what the oral histories suggested. Colonial officers' reports from 1968 and 1969 make passing reference to "Jewish humanitarian personnel in Biafran-controlled territory," noting their presence with the same bureaucratic detachment that characterizes all colonial record-keeping. More revealing were the letters — hundreds of them, written by aid workers to their families back home, describing the women who had taken them in with a gratitude that borders on awe.</p>
+
+            <p>"I have been adopted by a family here," one young woman wrote to her mother in Manchester in October 1968. "The mother, Mrs. Nwosu, insists on calling me her daughter. She has taught me to make something called akpu, which is a kind of fermented cassava. It tastes of survival. I think I will miss it when I leave." The letter was never sent; the postal service had collapsed. It was found in her belongings when she was evacuated in 1970, and it now sits in the archives, a testament to a connection that war could not destroy.</p>
+
+            <div class="pull-quote fade-in">
+                <p>The food is my inheritance. Every time I cook, I am honoring the women who made my existence possible.</p>
+                <cite>— David Cohen, Tel Aviv, whose mother sheltered his father in a Biafran forest camp, 1968-1970</cite>
+            </div>
+
+            <p>In Lagos, I met with a group of women who call themselves the "Biafra Kitchen Collective" — a loose association of cooks, historians, and activists who are working to preserve the culinary heritage of the war years. They meet monthly in a compound in Yaba, where they cook the dishes of their grandmothers and argue about the proper way to ferment cassava. "We are not just preserving recipes," said Amara Okafor, the group's founder. "We are preserving a way of being in the world. The women of Biafra understood that food is never just food. It is politics. It is love. It is survival."</p>
+
+            <p>The collective has begun documenting the stories of the women who are still alive — there are fewer every year — and archiving their recipes with the same care that museums reserve for ancient manuscripts. They have also started a program to teach young Nigerian women the cooking techniques of the war years, not as nostalgia but as a form of resistance. "Our grandmothers fed people when the world was trying to starve them," Okafor said. "We are teaching our daughters to do the same."</p>
+
+            <div class="inline-gallery fade-in">
+                <img src="https://kimi-web-img.moonshot.cn/img/nigeria234.com/b88870f7917ea6a4dd34b0812c629c50e52d3308.jpg" alt="Palm wine bottles">
+                <img src="https://kimi-web-img.moonshot.cn/img/images.pexels.com/c3d66aa1e5297eda95f19de9bfab3f6639f516da.jpeg" alt="Lagos street">
+            </div>
+
+            <p>The last time I spoke with my grandmother before she died, she was ninety-three and her memory was a sieve. But when I asked about the white people in the bush, her eyes focused with a clarity that startled me. "They were good people," she said. "They helped us. We helped them. That is what people do." She paused, and then she said something I have never forgotten: "The war took everything from us. But it could not take our kitchens. The kitchen is the last place that belongs to women."</p>
+
+            <p>She was right, of course. The kitchen is the last place that belongs to women — and in Biafra, it was the place where women saved lives. The culinary exchange that took place in those forest camps was not just about survival. It was about the creation of something new: a fusion of Jewish and Igbo traditions that has outlasted the war, outlasted the blockade, outlasted the political calculations that turned starvation into a weapon. It lives on in the WhatsApp groups and the Shabbat dinners and the restaurants in Tel Aviv where jollof rice is served with challah. It lives on in the grandmothers who still remember, and in the granddaughters who are learning to cook.</p>
+
+            <p>On my last night in Lagos, I went to a Shabbat dinner hosted by the Biafra Jewish Descendants group. The table was laden with food that would have been unimaginable in my grandmother's forest camp — wine from the Golan Heights, challah from a bakery in Herzliya, jollof rice made by a woman who had learned the recipe from her mother, who had learned it from hers. Before we ate, we lit the candles and said the blessings. And then, as we passed the dishes around the table, someone began to tell a story about a woman in a forest camp who had baked challah with local flour, who had fed strangers as if they were family, who had refused to let the war take her kitchen.</p>
+
+            <p>I did not ask who the woman was. I knew. We all knew. She was every Igbo woman who ever opened her door to someone in need. She was my grandmother. She was all of us.</p>
+        </div>
+
+        <!-- Author Bio -->
+        <div class="author-bio fade-in">
+            <div class="author-avatar">OA</div>
+            <div class="author-info">
+                <h3>Osagie Aromose</h3>
+                <p>Osagie Aromose is a writer based in Lagos, Nigeria. Her work has appeared in <em>Granta</em>, <em>The Guardian</em>, and <em>African Arguments</em>. She is currently working on a book about the women of Biafra. This is her first piece for <em>Ember & Ash</em>.</p>
+            </div>
+        </div>
+    </article>
+
+    <!-- Portfolio Section -->
+    <section class="portfolio-section" id="portfolio">
+        <div class="portfolio-container">
+            <div class="portfolio-header">
+                <h2>From the Hearth</h2>
+                <p>More stories of fire, memory, and the food that binds us</p>
+            </div>
+            <div class="portfolio-grid">
+                <div class="portfolio-card fade-in">
+                    <div class="card-tag">Memoir</div>
+                    <h3>The Stove My Mother Carried Across Three Borders</h3>
+                    <p>A cast-iron pot, a recipe for lamb stew, and the inheritance of displacement. What we carry when we cannot carry anything else.</p>
+                    <div class="card-meta">By Leila Haddad · Winter 2026</div>
+                </div>
+                <div class="portfolio-card fade-in">
+                    <div class="card-tag">Reported Essay</div>
+                    <h3>Fermenting Resistance in the Korean DMZ</h3>
+                    <p>On the women of Cheorwon who buried their kimchi jars in the shadow of the fence — and the flavors that outlasted the division.</p>
+                    <div class="card-meta">By Min-Jae Park · Winter 2026</div>
+                </div>
+                <div class="portfolio-card fade-in">
+                    <div class="card-tag">Interview</div>
+                    <h3>"The Fire Remembers": A Conversation with Chef Amara Okafor</h3>
+                    <p>The founder of the Biafra Kitchen Collective on why preserving wartime recipes is an act of political memory.</p>
+                    <div class="card-meta">By Chiamaka Okafor · Spring 2026</div>
+                </div>
+                <div class="portfolio-card fade-in">
+                    <div class="card-tag">Fiction</div>
+                    <h3>The Last Oven in Aleppo</h3>
+                    <p>When the bakeries closed, one family kept their clay oven burning. A story of bread, betrayal, and the cost of staying.</p>
+                    <div class="card-meta">By Rania Khoury · Winter 2026</div>
+                </div>
+                <div class="portfolio-card fade-in">
+                    <div class="card-tag">History</div>
+                    <h3>Salt, Silk, and the Spice Routes of Memory</h3>
+                    <p>How the women of the Swahili coast preserved their culinary heritage through centuries of trade, colonization, and change.</p>
+                    <div class="card-meta">By Dr. Fatima Al-Busaidi · Spring 2026</div>
+                </div>
+                <div class="portfolio-card fade-in">
+                    <div class="card-tag">Essay</div>
+                    <h3>What My Grandmother's Hands Knew</h3>
+                    <p>On the body as archive — how the movements of cooking carry histories that written records cannot capture.</p>
+                    <div class="card-meta">By Priya Menon · Spring 2026</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">Ember & Ash</div>
+        <p>Stories of Fire, Memory & the Spaces Between · Est. 2019</p>
+        <p style="margin-top: 0.5rem;">47 Hoxton Square · London N1 6PB · United Kingdom</p>
+        <p style="margin-top: 0.5rem; color: #444;">© 2026 Ember & Ash Publishing, Ltd. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Reading Progress Bar
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progressBar').style.width = scrolled + '%';
+        });
+
+        // Fade-in animations on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Smooth scroll for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Portfolio card click interaction
+        document.querySelectorAll('.portfolio-card').forEach(card => {
+            card.addEventListener('click', () => {
+                card.style.transform = 'scale(0.98)';
+                setTimeout(() => {
+                    card.style.transform = '';
+                }, 150);
+            });
+        });
+
+        // Typing effect for hero title on load
+        document.addEventListener('DOMContentLoaded', () => {
+            const title = document.querySelector('.hero-title');
+            title.style.opacity = '0';
+            title.style.transform = 'translateY(20px)';
+            title.style.transition = 'opacity 1s ease, transform 1s ease';
+
+            setTimeout(() => {
+                title.style.opacity = '1';
+                title.style.transform = 'translateY(0)';
+            }, 300);
+        });
+    </script>
+
+</body>
+</html>
